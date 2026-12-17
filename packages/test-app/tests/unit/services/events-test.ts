@@ -30,12 +30,8 @@ module('Unit | Service | events', function (hooks) {
   hooks.beforeEach(function () {
     this.service = this.owner.lookup('service:events-service');
     this.mockedSocket = new MockSocket();
-    this.service._buildSocket = () => {
-      return this.mockedSocket;
-    };
-    this.service._backoffDelay = () => {
-      return 0;
-    };
+    this.service._buildSocket = () => this.mockedSocket;
+    this.service._backoffDelay = () => 0;
   });
 
   test('it exists', async function (assert) {
@@ -52,7 +48,7 @@ module('Unit | Service | events', function (hooks) {
       this.connected = true;
     });
 
-    this.mockedSocket.callbacks['open']();
+    this.mockedSocket.callbacks.open();
     assert.true(this.connected);
   });
 
@@ -73,7 +69,7 @@ module('Unit | Service | events', function (hooks) {
     this.service.onConnected().subscribe(() => {
       this.connected = true;
     });
-    this.mockedSocket.callbacks['open']();
+    this.mockedSocket.callbacks.open();
     assert.true(this.connected);
   });
 
@@ -90,7 +86,7 @@ module('Unit | Service | events', function (hooks) {
         this.disconnected = true;
       });
 
-      this.mockedSocket.callbacks['close'](new CloseEvent('close', { code: 1000 }));
+      this.mockedSocket.callbacks.close(new CloseEvent('close', { code: 1000 }));
       assert.true(this.disconnected);
     });
 
@@ -117,7 +113,7 @@ module('Unit | Service | events', function (hooks) {
         assert.deepEqual(eventPayload, evt);
       });
 
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
     });
@@ -129,12 +125,12 @@ module('Unit | Service | events', function (hooks) {
       observer.subscribe((_: any) => {
         this.callcount++;
       });
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
       assert.strictEqual(this.callcount, 1);
       observer.unsubscribe();
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
       assert.strictEqual(this.callcount, 1);
@@ -152,7 +148,7 @@ module('Unit | Service | events', function (hooks) {
       observer2.subscribe(() => {
         assert.true(false); // will trigger a failure if it is called
       });
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
     });
@@ -172,7 +168,7 @@ module('Unit | Service | events', function (hooks) {
       observer3.subscribe(() => {
         assert.true(false); // will trigger a failure if it is called
       });
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
     });
@@ -184,7 +180,7 @@ module('Unit | Service | events', function (hooks) {
         assert.true(true);
         return this.mockedSocket;
       };
-      this.mockedSocket.callbacks['close']({ code: 1006, reason: 'god-requested-closure' });
+      this.mockedSocket.callbacks.close({ code: 1006, reason: 'god-requested-closure' });
       await settled();
     });
   });

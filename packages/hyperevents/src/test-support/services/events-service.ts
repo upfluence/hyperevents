@@ -30,7 +30,7 @@ export default class EventsServiceMock extends Service {
   buildResourceEvent(payload: object): ResourceEvent {
     return {
       resource: this.resource,
-      payload: payload
+      payload
     };
   }
 }

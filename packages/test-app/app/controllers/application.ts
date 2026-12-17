@@ -49,9 +49,7 @@ export default class ApplicationController extends Controller {
 
   @action
   handleNewObserverInput(event: KeyboardEvent): void {
-    if (event.key === 'Enter') {
-      this._createObserver();
-    }
+    if (event.key === 'Enter') this._createObserver();
   }
 
   @action

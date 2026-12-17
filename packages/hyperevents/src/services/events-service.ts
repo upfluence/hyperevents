@@ -14,15 +14,11 @@ export interface ResourceEvent {
 }
 
 export function prefixPath(prefix: string): Matcher<ResourceEvent> {
-  return (event: ResourceEvent): boolean => {
-    return event.resource.startsWith(prefix);
-  };
+  return (event: ResourceEvent): boolean => event.resource.startsWith(prefix);
 }
 
 export function exactPath(path: string): Matcher<ResourceEvent> {
-  return (event: ResourceEvent): boolean => {
-    return event.resource === path;
-  };
+  return (event: ResourceEvent): boolean => event.resource === path;
 }
 
 export default class EventsService extends Service {
@@ -121,10 +117,9 @@ export default class EventsService extends Service {
   }
 
   private _backoffDelay(attempt: number): number {
-    if (attempt === 0) {
-      return 200;
-    }
-    return Math.min(Math.exp(attempt) * 1000 + this._jitterDelay, 60000);
+    if (attempt === 0) return 200;
+
+    return Math.min(Math.exp(attempt) * 1000 + this._jitterDelay, 60_000);
   }
 
   private _buildSocket(url: string): WebSocket {

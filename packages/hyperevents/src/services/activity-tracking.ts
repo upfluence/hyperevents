@@ -43,11 +43,11 @@ export default class ActivityTracking extends Service {
 
   protected buildActivityObject(type: ActivityType, action: string, extra: Record<string, unknown>): Activity {
     return {
-      type: type,
+      type,
       origin: window.location.origin,
       route: getOwner(this)!.lookup('service:router').currentRouteName!,
       path: window.location.pathname + window.location.search,
-      action: action,
+      action,
       version: (getOwnConfig() as any).parentAppVersion || 'unknown',
       extra: this.stringifyExtra(extra)
     };
@@ -68,12 +68,11 @@ export default class ActivityTracking extends Service {
       headers: this.headers,
       body: JSON.stringify({
         environment: addonConfig.buildEnv || 'staging',
-        activities: activities
+        activities
       })
     }).then((response: Response) => {
-      if (!response.ok) {
-        return response.json().then((e) => Promise.reject(e));
-      }
+      if (!response.ok) return response.json().then((e) => Promise.reject(e));
+
       return Promise.resolve();
     });
   }
