@@ -15,7 +15,7 @@ class IgnoreRemoteCssImports {
 }
 
 module.exports = function (defaults) {
-  let app = new EmberApp(defaults, {
+  const app = new EmberApp(defaults, {
     fingerprint: {
       generateAssetMap: true,
       assetMapPath: 'assets/upfluence-asset-map.json',
