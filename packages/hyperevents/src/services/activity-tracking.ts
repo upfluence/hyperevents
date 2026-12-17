@@ -71,7 +71,7 @@ export default class ActivityTracking extends Service {
         activities
       })
     }).then((response: Response) =>
-      !response.ok ? response.json().then((error) => Promise.reject(error)) : Promise.resolve()
+      response.ok ? Promise.resolve() : response.json().then((error) => Promise.reject(error))
     );
   }
 
