@@ -70,11 +70,9 @@ export default class ActivityTracking extends Service {
         environment: addonConfig.buildEnv || 'staging',
         activities
       })
-    }).then((response: Response) => {
-      if (!response.ok) return response.json().then((e) => Promise.reject(e));
-
-      return Promise.resolve();
-    });
+    }).then((response: Response) =>
+      !response.ok ? response.json().then((e) => Promise.reject(e)) : Promise.resolve()
+    );
   }
 
   private get apiUrl(): string {

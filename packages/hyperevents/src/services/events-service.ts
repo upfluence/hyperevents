@@ -106,10 +106,10 @@ export default class EventsService extends Service {
 
   private _handleClose(event: CloseEvent): void {
     this._onDisconnectedObservers.dispatch();
-    if (event.code !== NORMAL_CLOSURE_CODE && event.reason !== USER_REQUESTED_CLOSURE) {
-      this._connTimer = null;
-      this._tryConnect();
-    }
+    if (event.code === NORMAL_CLOSURE_CODE || event.reason === USER_REQUESTED_CLOSURE) return;
+
+    this._connTimer = null;
+    this._tryConnect();
   }
 
   private _handleError(): void {
@@ -117,9 +117,7 @@ export default class EventsService extends Service {
   }
 
   private _backoffDelay(attempt: number): number {
-    if (attempt === 0) return 200;
-
-    return Math.min(Math.exp(attempt) * 1000 + this._jitterDelay, 60_000);
+    return attempt === 0 ? 200 : Math.min(Math.exp(attempt) * 1000 + this._jitterDelay, 60_000);
   }
 
   private _buildSocket(url: string): WebSocket {
