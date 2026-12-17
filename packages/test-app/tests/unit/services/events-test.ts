@@ -15,8 +15,8 @@ const eventPayload: any = {
 class MockSocket {
   callbacks: any = {};
 
-  addEventListener(param: any, func: any) {
-    this.callbacks[param] = func;
+  addEventListener(param: any, callback: any) {
+    this.callbacks[param] = callback;
   }
 
   close() {}
@@ -30,12 +30,8 @@ module('Unit | Service | events', function (hooks) {
   hooks.beforeEach(function () {
     this.service = this.owner.lookup('service:events-service');
     this.mockedSocket = new MockSocket();
-    this.service._buildSocket = () => {
-      return this.mockedSocket;
-    };
-    this.service._backoffDelay = () => {
-      return 0;
-    };
+    this.service._buildSocket = () => this.mockedSocket;
+    this.service._backoffDelay = () => 0;
   });
 
   test('it exists', async function (assert) {
@@ -52,7 +48,7 @@ module('Unit | Service | events', function (hooks) {
       this.connected = true;
     });
 
-    this.mockedSocket.callbacks['open']();
+    this.mockedSocket.callbacks.open();
     assert.true(this.connected);
   });
 
@@ -73,7 +69,7 @@ module('Unit | Service | events', function (hooks) {
     this.service.onConnected().subscribe(() => {
       this.connected = true;
     });
-    this.mockedSocket.callbacks['open']();
+    this.mockedSocket.callbacks.open();
     assert.true(this.connected);
   });
 
@@ -90,7 +86,7 @@ module('Unit | Service | events', function (hooks) {
         this.disconnected = true;
       });
 
-      this.mockedSocket.callbacks['close'](new CloseEvent('close', { code: 1000 }));
+      this.mockedSocket.callbacks.close(new CloseEvent('close', { code: 1000 }));
       assert.true(this.disconnected);
     });
 
@@ -109,15 +105,15 @@ module('Unit | Service | events', function (hooks) {
       const observer1 = this.service.watch(prefixPath('/toto'));
       const observer2 = this.service.watch(prefixPath('/toto'));
 
-      observer1.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer1.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
 
-      observer2.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer2.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
 
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
     });
@@ -129,12 +125,12 @@ module('Unit | Service | events', function (hooks) {
       observer.subscribe((_: any) => {
         this.callcount++;
       });
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
       assert.strictEqual(this.callcount, 1);
       observer.unsubscribe();
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
       assert.strictEqual(this.callcount, 1);
@@ -146,13 +142,13 @@ module('Unit | Service | events', function (hooks) {
       const observer2 = this.service.watch(exactPath('/toto/1'));
       // the obs2 with exactPath math on '/toto/1' will never trigger since the eventPayload is set to '/toto' ressource
 
-      observer1.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer1.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
       observer2.subscribe(() => {
         assert.true(false); // will trigger a failure if it is called
       });
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
     });
@@ -163,16 +159,16 @@ module('Unit | Service | events', function (hooks) {
       const observer2 = this.service.watch(prefixPath('/toto'));
       const observer3 = this.service.watch(prefixPath('/toto/1'));
 
-      observer1.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer1.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
-      observer2.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer2.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
       observer3.subscribe(() => {
         assert.true(false); // will trigger a failure if it is called
       });
-      this.mockedSocket.callbacks['message']({
+      this.mockedSocket.callbacks.message({
         data: JSON.stringify(eventPayload)
       });
     });
@@ -184,7 +180,7 @@ module('Unit | Service | events', function (hooks) {
         assert.true(true);
         return this.mockedSocket;
       };
-      this.mockedSocket.callbacks['close']({ code: 1006, reason: 'god-requested-closure' });
+      this.mockedSocket.callbacks.close({ code: 1006, reason: 'god-requested-closure' });
       await settled();
     });
   });

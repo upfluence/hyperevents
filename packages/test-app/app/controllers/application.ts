@@ -32,14 +32,14 @@ export default class ApplicationController extends Controller {
 
   @action
   initSocket(): void {
-    if (!!this.token && !!this.wsUrl) {
-      this.session.setAccessToken(this.token);
-      this.eventsService.establishConnection(this.wsUrl);
-      this.eventsService.onConnected().subscribe(() => {
-        this.wsConnected = true;
-        console.log('connected');
-      });
-    }
+    if (!this.token || !this.wsUrl) return;
+
+    this.session.setAccessToken(this.token);
+    this.eventsService.establishConnection(this.wsUrl);
+    this.eventsService.onConnected().subscribe(() => {
+      this.wsConnected = true;
+      console.log('connected');
+    });
   }
 
   @action
@@ -49,9 +49,7 @@ export default class ApplicationController extends Controller {
 
   @action
   handleNewObserverInput(event: KeyboardEvent): void {
-    if (event.key === 'Enter') {
-      this._createObserver();
-    }
+    if (event.key === 'Enter') this._createObserver();
   }
 
   @action

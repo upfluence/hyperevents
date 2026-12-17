@@ -25,9 +25,9 @@ module('Integration | Modifiers | modifiers/log-insertion', function (hooks) {
 
   test('it throws an error if the actionDescription is not passed', async function (assert) {
     assert.expect(1);
-    setupOnerror((err: Error) => {
+    setupOnerror((error: Error) => {
       assert.strictEqual(
-        err.message,
+        error.message,
         'Assertion Failed: [modifier][log-insertion] An actionDescription needs to be passed for the activity-log to make sense.'
       );
     });
