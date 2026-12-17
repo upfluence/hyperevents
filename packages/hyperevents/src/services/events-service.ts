@@ -76,8 +76,8 @@ export default class EventsService extends Service {
         try {
           console.info(`Attempting connection n°${attempt} after a delay of ${delay / 1000}s`);
           this._connect();
-        } catch (e) {
-          console.error(`Could not establish connection: ${e}`);
+        } catch (error) {
+          console.error(`Could not establish connection: ${error}`);
           this._connTimer = null;
           this._tryConnect();
         }
