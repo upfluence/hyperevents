@@ -16,9 +16,9 @@ module('Integration | Helper | log-activity', function (hooks) {
 
   test('It throws an error if an @action is not passed to the modifier', async function (assert) {
     assert.expect(1);
-    setupOnerror((err: Error) => {
+    setupOnerror((error: Error) => {
       assert.strictEqual(
-        err.message,
+        error.message,
         'Assertion Failed: [helper][log-activity] An action is required for this helper to work properly.'
       );
     });
@@ -27,9 +27,9 @@ module('Integration | Helper | log-activity', function (hooks) {
 
   test('It throws an error if a description is not passed to the modifier', async function (assert) {
     assert.expect(1);
-    setupOnerror((err: Error) => {
+    setupOnerror((error: Error) => {
       assert.strictEqual(
-        err.message,
+        error.message,
         'Assertion Failed: [helper][log-activity] An actionDescription needs to be passed for the activity-log to make sense.'
       );
     });

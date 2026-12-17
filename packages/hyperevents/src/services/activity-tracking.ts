@@ -55,10 +55,10 @@ export default class ActivityTracking extends Service {
 
   private performCall(tries: number = RETRY_ATTEMPTS, retryActivityQueue?: Activity[]): void {
     if (this.activityQueue.length === 0 && !retryActivityQueue) return;
-    const tempActivityQueue: Activity[] = retryActivityQueue ?? [...this.activityQueue];
+    const temporaryActivityQueue: Activity[] = retryActivityQueue ?? [...this.activityQueue];
     this.activityQueue = [];
-    this.sendBulkActivities(tempActivityQueue).catch(() => {
-      if (tries > 0) this.performCall(--tries, tempActivityQueue);
+    this.sendBulkActivities(temporaryActivityQueue).catch(() => {
+      if (tries > 0) this.performCall(--tries, temporaryActivityQueue);
     });
   }
 

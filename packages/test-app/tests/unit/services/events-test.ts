@@ -15,8 +15,8 @@ const eventPayload: any = {
 class MockSocket {
   callbacks: any = {};
 
-  addEventListener(param: any, func: any) {
-    this.callbacks[param] = func;
+  addEventListener(param: any, callback: any) {
+    this.callbacks[param] = callback;
   }
 
   close() {}
@@ -105,12 +105,12 @@ module('Unit | Service | events', function (hooks) {
       const observer1 = this.service.watch(prefixPath('/toto'));
       const observer2 = this.service.watch(prefixPath('/toto'));
 
-      observer1.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer1.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
 
-      observer2.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer2.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
 
       this.mockedSocket.callbacks.message({
@@ -142,8 +142,8 @@ module('Unit | Service | events', function (hooks) {
       const observer2 = this.service.watch(exactPath('/toto/1'));
       // the obs2 with exactPath math on '/toto/1' will never trigger since the eventPayload is set to '/toto' ressource
 
-      observer1.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer1.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
       observer2.subscribe(() => {
         assert.true(false); // will trigger a failure if it is called
@@ -159,11 +159,11 @@ module('Unit | Service | events', function (hooks) {
       const observer2 = this.service.watch(prefixPath('/toto'));
       const observer3 = this.service.watch(prefixPath('/toto/1'));
 
-      observer1.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer1.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
-      observer2.subscribe((evt: any) => {
-        assert.deepEqual(eventPayload, evt);
+      observer2.subscribe((event: any) => {
+        assert.deepEqual(eventPayload, event);
       });
       observer3.subscribe(() => {
         assert.true(false); // will trigger a failure if it is called
