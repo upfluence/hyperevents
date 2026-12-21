@@ -1842,22 +1842,19 @@
       this.modalVisible = false;
     }
     initSocket() {
-      if (!!this.token && !!this.wsUrl) {
-        this.session.setAccessToken(this.token);
-        this.eventsService.establishConnection(this.wsUrl);
-        this.eventsService.onConnected().subscribe(() => {
-          this.wsConnected = true;
-          console.log('connected');
-        });
-      }
+      if (!this.token || !this.wsUrl) return;
+      this.session.setAccessToken(this.token);
+      this.eventsService.establishConnection(this.wsUrl);
+      this.eventsService.onConnected().subscribe(() => {
+        this.wsConnected = true;
+        console.log('connected');
+      });
     }
     terminateSocket() {
       this.eventsService.terminateConnection();
     }
     handleNewObserverInput(event) {
-      if (event.key === 'Enter') {
-        this._createObserver();
-      }
+      if (event.key === 'Enter') this._createObserver();
     }
     createNewObserver() {
       this._createObserver();
