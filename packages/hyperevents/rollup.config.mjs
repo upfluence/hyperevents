@@ -21,11 +21,7 @@ const config = {
 
     addon.appReexports(['decorators/**/*.js', 'helpers/**/*.js', 'modifiers/**/*.js', 'services/**/*.js'], {
       exports(filename) {
-        if (filename === 'decorators/log-construction.js') {
-          return ['logConstruction'];
-        }
-
-        return ['default'];
+        return [filename === 'decorators/log-construction.js' ? 'logConstruction' : 'default'];
       }
     }),
 
@@ -53,8 +49,6 @@ const config = {
   ]
 };
 
-if (process.env.DEBUG) {
-  config.plugins.push(visualizer());
-}
+if (process.env.DEBUG) config.plugins.push(visualizer());
 
 export default config;

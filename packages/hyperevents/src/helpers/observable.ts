@@ -23,8 +23,6 @@ export class Observable<T> {
   }
 
   dispatch(event: T): void {
-    if (this._callback && (this._matcher?.(event) ?? true)) {
-      this._callback(event);
-    }
+    if (this._callback && (this._matcher?.(event) ?? true)) this._callback(event);
   }
 }

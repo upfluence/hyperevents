@@ -43,11 +43,11 @@ export default class ActivityTracking extends Service {
 
   protected buildActivityObject(type: ActivityType, action: string, extra: Record<string, unknown>): Activity {
     return {
-      type: type,
+      type,
       origin: window.location.origin,
       route: getOwner(this)!.lookup('service:router').currentRouteName!,
       path: window.location.pathname + window.location.search,
-      action: action,
+      action,
       version: (getOwnConfig() as any).parentAppVersion || 'unknown',
       extra: this.stringifyExtra(extra)
     };
@@ -55,10 +55,10 @@ export default class ActivityTracking extends Service {
 
   private performCall(tries: number = RETRY_ATTEMPTS, retryActivityQueue?: Activity[]): void {
     if (this.activityQueue.length === 0 && !retryActivityQueue) return;
-    const tempActivityQueue: Activity[] = retryActivityQueue ?? [...this.activityQueue];
+    const temporaryActivityQueue: Activity[] = retryActivityQueue ?? [...this.activityQueue];
     this.activityQueue = [];
-    this.sendBulkActivities(tempActivityQueue).catch(() => {
-      if (tries > 0) this.performCall(--tries, tempActivityQueue);
+    this.sendBulkActivities(temporaryActivityQueue).catch(() => {
+      if (tries > 0) this.performCall(--tries, temporaryActivityQueue);
     });
   }
 
@@ -68,14 +68,11 @@ export default class ActivityTracking extends Service {
       headers: this.headers,
       body: JSON.stringify({
         environment: addonConfig.buildEnv || 'staging',
-        activities: activities
+        activities
       })
-    }).then((response: Response) => {
-      if (!response.ok) {
-        return response.json().then((e) => Promise.reject(e));
-      }
-      return Promise.resolve();
-    });
+    }).then((response: Response) =>
+      response.ok ? Promise.resolve() : response.json().then((error) => Promise.reject(error))
+    );
   }
 
   private get apiUrl(): string {

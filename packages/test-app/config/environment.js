@@ -1,7 +1,7 @@
 'use strict';
 
 module.exports = function (environment) {
-  let ENV = {
+  const ENV = {
     modulePrefix: 'test-app',
     environment,
     rootURL: '/',
@@ -43,10 +43,9 @@ module.exports = function (environment) {
     ENV.APP.autoboot = false;
   }
 
-  if (environment === 'production') {
+  if (environment === 'production')
     // here you can enable a production-specific feature
     ENV.rootURL = '/hyperevents/';
-  }
 
   return ENV;
 };
